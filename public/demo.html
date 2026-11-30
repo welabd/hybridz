@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HYBRID Z, Client and Admin</title>
+<link rel="icon" href="/assets/Z.webp">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#000;color:#fff;font:14px system-ui,sans-serif}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;padding:10px;background:#0a0a0a;border-bottom:1px solid #262626}.bar b{display:none}
+.bar button,.bar a{padding:9px 16px;border:1px solid #333;border-radius:99px;background:0;color:#bbb;font:700 14px system-ui;cursor:pointer;text-decoration:none}.bar button.on{background:#a8ff00;color:#050505;border-color:#a8ff00}
+.wrap{display:flex;gap:28px;justify-content:center;height:calc(100% - 58px)}
+iframe{border:0;width:100%;height:100%;background:#050505}
+@media(min-width:900px){.wrap{padding:16px}iframe{max-width:430px;border:8px solid #141414;border-radius:44px;box-shadow:0 0 0 2px #2d2d2d}.bar [data-v]{display:none}.bar b{display:block;margin-right:auto}}
+@media(max-width:899px){iframe.off{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><b>HYBRID Z: client app on the left, admin app on the right. Both use the same live server.</b><button data-v="c" class="on">Client app</button><button data-v="a">Admin app</button><a href="/" target="_blank" rel="noopener">Open client</a><a href="/admin/" target="_blank" rel="noopener">Open admin</a></div>
+<div class="wrap"><iframe id="fc" title="Client app" src="/"></iframe><iframe id="fa" title="Admin app" src="/admin/"></iframe></div>
+<script>
+const fc = document.getElementById('fc'), fa = document.getElementById('fa'), bs = [...document.querySelectorAll('.bar [data-v]')];
+const set = (v) => { bs.forEach((b) => b.classList.toggle('on', b.dataset.v === v)); fc.classList.toggle('off', v !== 'c'); fa.classList.toggle('off', v !== 'a'); };
+bs.forEach((b) => (b.onclick = () => set(b.dataset.v))); set('c');
+</script>
+</body>
+</html>

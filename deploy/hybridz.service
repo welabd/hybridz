@@ -1,0 +1,15 @@
+# systemd service for a VPS without Docker. Step-by-step instructions: GO-LIVE.md, step 4.
+#   sudo cp deploy/hybridz.service /etc/systemd/system/ && sudo systemctl enable --now hybridz
+[Unit]
+Description=HYBRID Z
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/hybridz
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+User=www-data
+EnvironmentFile=/opt/hybridz/.env
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,94 @@
+/* "Pro" look, approved 30 November 2026: same brand colors, calmer and more businesslike.
+   Loaded last by both apps; removing its <link> from the two index.html files brings back the original look. */
+:root{--card:#111214;--card2:#16171a;--line:#24252a;--txt2:#a3a3a8;--ok-bg:rgba(168,255,0,.12);--w-bg:rgba(251,191,36,.12);--er-bg:rgba(248,113,113,.12)}
+
+/* background: no stripes, one soft light */
+.app:before{background:radial-gradient(600px 320px at 100% 0,rgba(168,255,0,.06),transparent 70%)!important}
+
+/* cards: flat, thin border, no glow */
+.cd{background:var(--card)!important;border:1px solid var(--line);border-radius:16px;box-shadow:none!important}
+.gl{border-color:rgba(168,255,0,.28)!important;box-shadow:none!important;background:linear-gradient(180deg,rgba(168,255,0,.05),transparent 60%),var(--card)!important}
+button.cd:hover{border-color:#34353b}
+
+/* titles: plain, no glowing bar; no neon glow on big numbers */
+.scr b[style*="font-size:17px"]:not(.c):before{display:none}
+[style*="text-shadow"]{text-shadow:none!important}
+.f *,.h *{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+
+/* buttons: solid primary without shine; secondary in neutral grey */
+.bt{height:50px;border-radius:12px;box-shadow:none!important;font-weight:700;letter-spacing:.01em}
+.bt:not(.o):after{display:none!important}
+.bt.o{background:var(--card2)!important;color:#f2f2f2!important;border:1px solid #2e2f34!important;border-radius:12px!important;box-shadow:none!important}
+.bt.o:hover{border-color:#45464d!important}
+.bt.o .l,.bt.o svg{color:var(--li)}
+.ic{background:var(--card2);border-color:var(--line);border-radius:10px}
+.ic.snd{border-radius:50%;box-shadow:none}
+
+/* status labels: tinted pills instead of outlines */
+.tg{border:0!important;border-radius:8px;padding:5px 10px;background:rgba(255,255,255,.06);color:#c9c9cf;font-weight:700;letter-spacing:.01em}
+.tg.ok{background:var(--ok-bg);color:#b9ff3a}
+.tg.w{background:var(--w-bg);color:#fbbf24}
+.tg.er{background:var(--er-bg);color:#f87171}
+.tg.on{background:var(--li);color:#050505}
+.tg.l{background:var(--ok-bg)}
+
+#cdw div{background:var(--card)!important;border-color:var(--line)!important;border-radius:12px}#cdw b{text-shadow:none}
+.pd.f1 .a,.pd.f1 .k{box-shadow:none!important}.bdg{filter:none}.av{border-width:1.5px}
+#wel .lgo{filter:none}
+
+/* form fields */
+.fl input,.fl select,.fl textarea{background:#0c0d0f;border-color:#2a2b30;border-radius:10px}
+.fl>span{font-weight:600;color:var(--txt2)}
+
+/* bars and charts: less glow */
+.bar i,.bars i.hi,.bars i.h,.rpb i.s{box-shadow:none!important}
+.dn{filter:none}
+svg path[style*="drop-shadow"]{filter:none!important}
+
+/* bottom menu (phone): solid and quiet */
+.tb{background:rgba(14,15,17,.96)!important;border-color:var(--line)!important;box-shadow:0 10px 30px rgba(0,0,0,.5)!important;border-radius:20px}
+.tb button.on:before{background:var(--ok-bg)!important;box-shadow:none!important}
+.tb button[data-u]:not([data-u="0"]):after{box-shadow:none}
+
+/* admin: the four key numbers line up, whatever the label length */
+.kp .cd{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+
+/* admin: sidebar, menu badges */
+.sb{background:#0b0c0e!important}
+.sbi.on{background:var(--ok-bg)}
+.nb{border-radius:6px}
+
+/* admin, PC: reservations as a real table with column titles */
+.rwh{display:none}
+@media (min-width:1024px){
+  .rows:has(.rw){gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .rows .rw{border:0!important;border-bottom:1px solid #1d1e22!important;border-radius:0!important;background:none!important;padding:12px 18px}
+  .rows .rw:last-child{border-bottom:0!important}
+  .rows .rw:hover{background:rgba(255,255,255,.02)!important}
+  .rwh{display:grid;grid-template-columns:minmax(200px,1.3fr) minmax(170px,1.3fr) 110px 120px minmax(210px,auto);padding:12px 18px;border-bottom:1px solid var(--line);background:#0d0e10;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt2)}
+  .app.in .hd>b.c{font-size:24px!important;letter-spacing:-.01em}
+  .kp .cd{padding:18px!important}
+  /* dashboard: a compact welcome band instead of a big poster */
+  .app.in #d .ph.h{height:132px!important;margin-top:30px!important;border-radius:16px;border:1px solid var(--line)}
+  .app.in #d .ph.h div[style*="font-size:26px"]{font-size:16px!important;font-weight:600;color:var(--txt2)}
+  .app.in #d .ph.h .k.l{font-size:34px!important;margin:2px 0 6px!important}
+  .app.in #d .ph.h .s{max-width:none!important;color:var(--txt2)}
+}
+
+/* start-up: no flash of the sign-in screen while a saved login is being checked */
+.boot #login>*,.boot #wel .bt,.boot #wel .b{visibility:hidden}
+.boot #login:after{content:'';position:absolute;left:50%;top:45%;width:28px;height:28px;margin:-14px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--li);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* white theme */
+html[data-theme=light]{--card:#fff;--card2:#f4f4f5;--line:#e4e4e7;--txt2:#62626a;--ok-bg:rgba(90,160,0,.12)}
+html[data-theme=light] .cd{box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+html[data-theme=light] .bt.o{color:#18181b!important;border-color:#d4d4d8!important}
+html[data-theme=light] .tg{background:#f1f1f3;color:#3f3f46}
+html[data-theme=light] .tg.ok{color:#3f7a00}
+html[data-theme=light] .tg.w{color:#a16207}
+html[data-theme=light] .tg.er{color:#b91c1c}
+html[data-theme=light] .fl input,html[data-theme=light] .fl select,html[data-theme=light] .fl textarea{background:#fff;border-color:#d4d4d8}
+html[data-theme=light] .sb{background:#fafafa!important}
+html[data-theme=light] .rwh{background:#fafafa}
+html[data-theme=light] .tb{background:rgba(255,255,255,.96)!important}
